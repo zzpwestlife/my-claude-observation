@@ -1,93 +1,89 @@
-# My Claude Observation
+# Claude Code 观测系统 (Claude Code Observation)
 
+本项目提供了一套基于 Docker 的本地化监控技术栈，用于收集、存储和可视化展示 Claude Code CLI 的 Token 使用量和预估成本数据。
 
+## 📊 架构与数据流
 
-## Getting started
+整个监控系统运行在你本地（macOS/Linux），数据流向如下：
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+1. **Claude Code (macOS)**: 产生遥测数据，通过 HTTP/JSON OTLP 协议推送至本地端口。
+2. **OTel Collector (Docker)**: 接收 OTLP 数据，进行批处理后，通过 Prometheus Remote Write 推送给时序数据库。
+3. **VictoriaMetrics (Docker)**: 高性能时序数据库，用于存储监控指标（配置了 1 年的数据保留期）。
+4. **Grafana (Docker)**: 读取 VictoriaMetrics 的数据，通过大盘（Dashboard）进行可视化展示。
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## 🚀 快速开始
 
-## Add your files
+### 1. 前置要求
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+- `docker` (≥ 20.x) 
+- `docker compose` (v2.x)
 
+*推荐使用 OrbStack 或 Podman。*
+
+### 2. 安装与启动
+
+本项目提供了一个极简的交互式安装向导，你只需要在项目根目录下运行一条命令：
+
+```bash
+make start
 ```
-cd existing_repo
-git remote add origin https://gitlab.futunn.com/joeyzou/my-claude-observation.git
-git branch -M main
-git push -uf origin main
+
+如果你是首次运行，系统会自动调起交互式向导，引导你完成：
+1. **端口配置**：选择使用默认端口（OTel: 4319, VM: 8428, Grafana: 3001）或自定义端口，并自动生成 `.env` 环境变量文件。
+2. **Claude Code 配置自动注入**：自动为 `~/.claude/settings.json` 注入监控所需的遥测环境变量。
+
+> 💡 **提示**：如果向导修改了 Claude 的配置文件，你需要**新开一个终端窗口并重新启动 Claude Code 会话**，配置才能生效。
+
+### 3. 查看大盘
+
+容器启动完成后，在浏览器中访问 Grafana：
+
+- **URL**: `http://localhost:3001` (或你自定义的 Grafana 端口)
+- **默认账号**: `admin`
+- **默认密码**: `admin`
+
+进入 **Dashboards → Applications → Claude Code Metrics** 即可看到 Token 消耗及花费面板。
+
+---
+
+## 🛠️ 常用命令 (Makefile)
+
+本项目通过 `Makefile` 封装了日常的运维操作，你可以使用以下命令：
+
+| 命令 | 说明 |
+| --- | --- |
+| `make install` | 仅运行交互式安装向导（不启动容器），用于重新配置端口或刷新配置。 |
+| `make start` | 启动监控技术栈（若未配置会自动触发向导），以守护进程模式运行。 |
+| `make stop` | 停止所有监控容器（保留数据）。 |
+| `make status` | 查看所有容器的当前运行状态。 |
+| `make logs` | 实时查看所有容器的运行日志（按 `Ctrl+C` 退出）。 |
+| `make clean` | **⚠️ 危险操作**：停止所有容器并删除数据卷（VictoriaMetrics 和 Grafana 数据将清空）。 |
+
+---
+
+## 🔧 常见问题排查 (FAQ)
+
+### 1. Grafana 成功启动，但面板没有数据 (No Data)
+- **原因 A（最常见）：** 修改遥测配置后，**没有重启 Claude Code 会话**。Claude Code 是一个长驻进程，不会热加载 `settings.json`。
+  - **解决：** 在当前运行 `claude` 的终端中输入 `/exit` 或按 `Ctrl+C` 退出，然后重新运行 `claude`。随便聊两句产生数据后，等待约 15 秒（VictoriaMetrics 刷盘延迟），刷新 Grafana 页面即可。
+- **原因 B：** Claude Code 的指标需要 `cumulative` 模式，否则会被 VictoriaMetrics 丢弃。
+  - **解决：** 检查 `~/.claude/settings.json` 的 `env` 节点中是否包含 `"OTEL_METRICS_EXPORTER_TEMPORALITY_PREFERENCE": "cumulative"`。如果使用 `make install` 的自动配置，该项会自动添加。
+
+### 2. 终端出现 `Stop hook error: Failed with non-blocking status code: No stderr output` 报错
+- **原因：** 如果你修改了 OTel 的端口（比如从默认的 `4318` 改为了 `4319`），虽然更新了 `env` 中的端点配置，但 `settings.json` 中可能还残留着硬编码的 `hooks`（例如 `Notification`、`Stop`、`SubagentStop`）指向旧端口 `4318`。当这些 Hook 触发并向不存在的端口发送 `curl` 请求时就会报错。
+  - **解决：** 运行以下命令一键将 `hooks` 中的端口替换为新端口（以 `4319` 为例）：
+    ```bash
+    sed -i '' 's/http:\/\/localhost:4318\/notify/http:\/\/localhost:4319\/notify/g' ~/.claude/settings.json
+    ```
+    *(注：最新版本的 `make install` 已经自动包含了此修复逻辑)*。修改后请重启 Claude Code 会话。
+
+### 3. 为什么 OTel 默认使用 4319 而不是标准的 4318 端口？
+在部分 macOS 环境下，宿主机的 `4318` 端口可能被其他常驻进程（如 `lumo-daem`）静默占用，导致 Docker 无法正常绑定或数据被劫持。为了避免端口冲突，本系统默认将 OTel Collector 暴露在宿主机的 `4319` 端口，并将 Claude Code 的配置指向 `4319`。
+
+### 3. 如何备份和迁移数据？
+VictoriaMetrics 的数据存储在名为 `vm_data` 的 Docker Volume 中。如果你需要迁移数据：
+```bash
+# 导出数据
+docker run --rm -v my-claude-observation_vm_data:/data -v $(pwd):/backup alpine tar czf /backup/vm_data_backup.tar.gz -C /data .
 ```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://gitlab.futunn.com/joeyzou/my-claude-observation/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+迁移至新机器后，使用相应的 `tar xzf` 命令将数据恢复至新的 volume 即可。
