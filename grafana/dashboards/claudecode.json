@@ -147,7 +147,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(claude_code_cost_usage_USD_total[$__range]))",
+          "expr": "sum(increase(claude_code_cost_usage_USD_total{job=~\"$job\"}[$__range]))",
           "instant": true,
           "refId": "A"
         }
@@ -210,7 +210,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(claude_code_token_usage_tokens_total[$__range]))",
+          "expr": "sum(increase(claude_code_token_usage_tokens_total{job=~\"$job\"}[$__range]))",
           "instant": true,
           "refId": "A"
         }
@@ -273,7 +273,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(claude_code_lines_of_code_count_total[$__range]))",
+          "expr": "sum(increase(claude_code_lines_of_code_count_total{job=~\"$job\"}[$__range]))",
           "instant": true,
           "refId": "A"
         }
@@ -336,7 +336,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(claude_code_commit_count_total[$__range]))",
+          "expr": "sum(increase(claude_code_commit_count_total{job=~\"$job\"}[$__range]))",
           "instant": true,
           "refId": "A"
         }
@@ -399,7 +399,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(claude_code_active_time_seconds_total{type=\"user\"}[$__range]))",
+          "expr": "sum(increase(claude_code_active_time_seconds_total{type=\"user\", job=~\"$job\"}[$__range]))",
           "instant": true,
           "refId": "A"
         }
@@ -462,7 +462,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(claude_code_active_time_seconds_total{type=\"cli\"}[$__range]))",
+          "expr": "sum(increase(claude_code_active_time_seconds_total{type=\"cli\", job=~\"$job\"}[$__range]))",
           "instant": true,
           "refId": "A"
         }
@@ -538,7 +538,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(claude_code_token_usage_tokens_total{type=\"input\"}[$__range]))",
+          "expr": "sum(increase(claude_code_token_usage_tokens_total{type=\"input\", job=~\"$job\"}[$__range]))",
           "instant": true,
           "refId": "A"
         }
@@ -601,7 +601,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(claude_code_token_usage_tokens_total{type=\"output\"}[$__range]))",
+          "expr": "sum(increase(claude_code_token_usage_tokens_total{type=\"output\", job=~\"$job\"}[$__range]))",
           "instant": true,
           "refId": "A"
         }
@@ -664,7 +664,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(claude_code_token_usage_tokens_total{type=\"cacheRead\"}[$__range]))",
+          "expr": "sum(increase(claude_code_token_usage_tokens_total{type=\"cacheRead\", job=~\"$job\"}[$__range]))",
           "instant": true,
           "refId": "A"
         }
@@ -727,7 +727,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(claude_code_token_usage_tokens_total{type=\"cacheCreation\"}[$__range]))",
+          "expr": "sum(increase(claude_code_token_usage_tokens_total{type=\"cacheCreation\", job=~\"$job\"}[$__range]))",
           "instant": true,
           "refId": "A"
         }
@@ -811,7 +811,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(claude_code_token_usage_tokens_total{type=\"cacheRead\"}[$__range])) / (sum(increase(claude_code_token_usage_tokens_total{type=\"cacheRead\"}[$__range])) + sum(increase(claude_code_token_usage_tokens_total{type=\"input\"}[$__range]))) * 100",
+          "expr": "sum(increase(claude_code_token_usage_tokens_total{type=\"cacheRead\", job=~\"$job\"}[$__range])) / (sum(increase(claude_code_token_usage_tokens_total{type=\"cacheRead\", job=~\"$job\"}[$__range])) + sum(increase(claude_code_token_usage_tokens_total{type=\"input\", job=~\"$job\"}[$__range]))) * 100",
           "instant": true,
           "refId": "A"
         }
@@ -887,7 +887,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(claude_code_active_time_seconds_total{type=\"cli\"}[$__range])) / sum(increase(claude_code_active_time_seconds_total{type=\"user\"}[$__range]))",
+          "expr": "sum(increase(claude_code_active_time_seconds_total{type=\"cli\", job=~\"$job\"}[$__range])) / sum(increase(claude_code_active_time_seconds_total{type=\"user\", job=~\"$job\"}[$__range]))",
           "instant": true,
           "refId": "A"
         }
@@ -959,7 +959,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(claude_code_cost_usage_USD_total[$__range])) / sum(increase(claude_code_token_usage_tokens_total{type=\"output\"}[$__range])) * 1000",
+          "expr": "sum(increase(claude_code_cost_usage_USD_total{job=~\"$job\"}[$__range])) / sum(increase(claude_code_token_usage_tokens_total{type=\"output\", job=~\"$job\"}[$__range])) * 1000",
           "instant": true,
           "refId": "A"
         }
@@ -1031,7 +1031,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(claude_code_cost_usage_USD_total[$__range])) / sum(increase(claude_code_lines_of_code_count_total[$__range]))",
+          "expr": "sum(increase(claude_code_cost_usage_USD_total{job=~\"$job\"}[$__range])) / sum(increase(claude_code_lines_of_code_count_total{job=~\"$job\"}[$__range]))",
           "instant": true,
           "refId": "A"
         }
@@ -1107,7 +1107,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(claude_code_lines_of_code_count_total[$__range])) / sum(increase(claude_code_cost_usage_USD_total[$__range]))",
+          "expr": "sum(increase(claude_code_lines_of_code_count_total{job=~\"$job\"}[$__range])) / sum(increase(claude_code_cost_usage_USD_total{job=~\"$job\"}[$__range]))",
           "instant": true,
           "refId": "A"
         }
@@ -1183,7 +1183,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(claude_code_lines_of_code_count_total[$__range])) / 75",
+          "expr": "sum(increase(claude_code_lines_of_code_count_total{job=~\"$job\"}[$__range])) / 75",
           "instant": true,
           "refId": "A"
         }
@@ -1259,7 +1259,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(claude_code_cost_usage_USD_total[$__range])) / 100",
+          "expr": "sum(increase(claude_code_cost_usage_USD_total{job=~\"$job\"}[$__range])) / 100",
           "instant": true,
           "refId": "A"
         }
@@ -1348,7 +1348,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(claude_code_cost_usage_USD_total[$__range]))",
+          "expr": "sum(increase(claude_code_cost_usage_USD_total{job=~\"$job\"}[$__range]))",
           "instant": true,
           "refId": "A"
         }
@@ -1424,7 +1424,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(claude_code_cost_usage_USD_total[$__range])) - 100",
+          "expr": "sum(increase(claude_code_cost_usage_USD_total{job=~\"$job\"}[$__range])) - 100",
           "instant": true,
           "refId": "A"
         }
@@ -1500,7 +1500,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(claude_code_cost_usage_USD_total[$__range])) / (sum(increase(claude_code_active_time_seconds_total{type=\"user\"}[$__range])) / 3600)",
+          "expr": "sum(increase(claude_code_cost_usage_USD_total{job=~\"$job\"}[$__range])) / (sum(increase(claude_code_active_time_seconds_total{type=\"user\", job=~\"$job\"}[$__range])) / 3600)",
           "instant": true,
           "refId": "A"
         }
@@ -1576,7 +1576,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(claude_code_lines_of_code_count_total[$__range])) / (sum(increase(claude_code_active_time_seconds_total{type=\"user\"}[$__range])) / 3600)",
+          "expr": "sum(increase(claude_code_lines_of_code_count_total{job=~\"$job\"}[$__range])) / (sum(increase(claude_code_active_time_seconds_total{type=\"user\", job=~\"$job\"}[$__range])) / 3600)",
           "instant": true,
           "refId": "A"
         }
@@ -1640,7 +1640,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(claude_code_token_usage_tokens_total[$__range])) * 0.001 / 1000 * 0.264172",
+          "expr": "sum(increase(claude_code_token_usage_tokens_total{job=~\"$job\"}[$__range])) * 0.001 / 1000 * 0.264172",
           "instant": true,
           "refId": "A"
         }
@@ -1722,7 +1722,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (type) (increase(claude_code_token_usage_tokens_total[$__range]))",
+          "expr": "sum by (type) (increase(claude_code_token_usage_tokens_total{job=~\"$job\"}[$__range]))",
           "instant": true,
           "legendFormat": "{{type}}",
           "refId": "A"
@@ -1792,7 +1792,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (model) (increase(claude_code_token_usage_tokens_total[$__range]))",
+          "expr": "sum by (model) (increase(claude_code_token_usage_tokens_total{job=~\"$job\"}[$__range]))",
           "instant": true,
           "legendFormat": "{{model}}",
           "refId": "A"
@@ -1862,7 +1862,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (type) (increase(claude_code_active_time_seconds_total[$__range]))",
+          "expr": "sum by (type) (increase(claude_code_active_time_seconds_total{job=~\"$job\"}[$__range]))",
           "instant": true,
           "legendFormat": "{{type}}",
           "refId": "A"
@@ -1942,7 +1942,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (model) (increase(claude_code_cost_usage_USD_total[$__range]))",
+          "expr": "sum by (model) (increase(claude_code_cost_usage_USD_total{job=~\"$job\"}[$__range]))",
           "instant": true,
           "legendFormat": "{{model}}",
           "refId": "A"
@@ -2051,7 +2051,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (type) (rate(claude_code_token_usage_tokens_total[5m]))",
+          "expr": "sum by (type) (rate(claude_code_token_usage_tokens_total{job=~\"$job\"}[5m]))",
           "legendFormat": "{{type}}",
           "refId": "A"
         }
@@ -2146,7 +2146,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (model) (rate(claude_code_token_usage_tokens_total[5m]))",
+          "expr": "sum by (model) (rate(claude_code_token_usage_tokens_total{job=~\"$job\"}[5m]))",
           "legendFormat": "{{model}}",
           "refId": "A"
         }
@@ -2241,7 +2241,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (model) (rate(claude_code_cost_usage_USD_total[5m])) * 3600",
+          "expr": "sum by (model) (rate(claude_code_cost_usage_USD_total{job=~\"$job\"}[5m])) * 3600",
           "legendFormat": "{{model}}",
           "refId": "A"
         }
@@ -2335,7 +2335,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (model) (increase(claude_code_cost_usage_USD_total[5m]))",
+          "expr": "sum by (model) (increase(claude_code_cost_usage_USD_total{job=~\"$job\"}[5m]))",
           "legendFormat": "{{model}}",
           "refId": "A"
         }
@@ -2430,7 +2430,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (type) (rate(claude_code_active_time_seconds_total[5m]))",
+          "expr": "sum by (type) (rate(claude_code_active_time_seconds_total{job=~\"$job\"}[5m]))",
           "legendFormat": "{{type}}",
           "refId": "A"
         }
@@ -2464,6 +2464,34 @@
         "refresh": 1,
         "regex": "/VictoriaMetrics/",
         "type": "datasource"
+      },
+      {
+        "allValue": ".*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${datasource}"
+        },
+        "definition": "label_values(claude_code_cost_usage_USD_total, job)",
+        "hide": 0,
+        "includeAll": true,
+        "label": "User / Job (OTEL_SERVICE_NAME)",
+        "multi": true,
+        "name": "job",
+        "options": [],
+        "query": {
+          "query": "label_values(claude_code_cost_usage_USD_total, job)",
+          "refId": "StandardVariableQuery"
+        },
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "type": "query"
       }
     ]
   },

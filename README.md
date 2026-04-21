@@ -54,10 +54,66 @@ make start
 | --- | --- |
 | `make install` | 仅运行交互式安装向导（不启动容器），用于重新配置端口或刷新配置。 |
 | `make start` | 启动监控技术栈（若未配置会自动触发向导），以守护进程模式运行。 |
+| `./start.sh` | 跨平台一键启动脚本（支持 macOS 和 Linux 环境自适应）。 |
 | `make stop` | 停止所有监控容器（保留数据）。 |
 | `make status` | 查看所有容器的当前运行状态。 |
 | `make logs` | 实时查看所有容器的运行日志（按 `Ctrl+C` 退出）。 |
 | `make clean` | **⚠️ 危险操作**：停止所有容器并删除数据卷（VictoriaMetrics 和 Grafana 数据将清空）。 |
+
+---
+
+## 🌐 跨平台部署与多用户团队支持
+
+如果你希望将这套系统部署在团队内部的 Linux 服务器（例如 Rocky Linux 9, CentOS, Ubuntu 等）上供多人共用，我们提供了完善的跨平台支持。
+
+### 1. 服务器端部署 (一键运行)
+
+我们提供了跨平台的自适应启动脚本。在服务器上克隆本项目后，直接运行：
+
+```bash
+./start.sh
+```
+
+**脚本的自适应逻辑：**
+- **如果是 macOS (本地单人使用)**：出于安全考虑，默认绑定 `127.0.0.1`，仅限本地访问。你可以直接运行 `make start` 走向导配置，它会自动帮你把单人的配置注入到 `~/.claude/settings.json` 中。
+- **如果是 Linux (服务器多用户使用)**：作为服务器环境，`start.sh` 会自动将 `HOST_BIND` 设置为 `0.0.0.0`，允许外部网络和局域网访问。服务器上**不需要**执行 `make install` 注入本地配置，因为服务器只是用来接收数据的。
+
+*注：如果是在 Rocky Linux 9 等开启了防火墙的系统上，请确保放行相关端口：*
+```bash
+sudo firewall-cmd --permanent --add-port=4319/tcp
+sudo firewall-cmd --permanent --add-port=3001/tcp
+sudo firewall-cmd --reload
+```
+
+### 2. 团队成员如何接入 (多用户自动区分)
+
+为了防止多人的用户名相同（例如大家都叫 `admin` 或 `mac`）导致数据混淆，系统需要获取更强相关的机器指纹（如主机名+IP地址）。
+
+团队中的每位开发者只需将以下环境变量追加到自己的 `~/.zshrc` 或 `~/.bashrc` 中。系统会**自动提取**机器特征作为唯一标识，彻底避免手动配置遗忘和重名的问题：
+
+```bash
+# 1. 设置 OTel 数据发送目标为你们部署的服务器 IP (请将 <服务器IP> 替换为实际IP)
+export OTEL_EXPORTER_OTLP_ENDPOINT="http://<服务器IP>:4319"
+
+# 2. 自动获取内网 IP (兼容 macOS 和 Linux)
+CLIENT_IP=$(ipconfig getifaddr en0 2>/dev/null || ipconfig getifaddr en1 2>/dev/null || hostname -I 2>/dev/null | awk '{print $1}')
+
+# 3. 生成强唯一标识: 用户名@主机名(IP) -> 例如: claude-admin@MacBook-Pro-44(192.168.1.10)
+export OTEL_SERVICE_NAME="claude-$(whoami)@$(hostname | cut -d. -f1)(${CLIENT_IP:-unknown})"
+
+# 4. 强制上报客户端 IP 作为额外的查询维度标签
+export OTEL_RESOURCE_ATTRIBUTES="client.ip=${CLIENT_IP:-unknown}"
+```
+
+*修改完 `~/.zshrc` 后，执行 `source ~/.zshrc` 使其生效。之后每次正常运行 `claude` 时，系统就会自动打上类似于 `claude-admin@MacBook-Pro-44(192.168.1.10)` 的标签，既不会重名，也方便溯源。*
+
+### 3. 在 Grafana 中查看不同成员的数据
+
+系统内置的 Grafana 面板已经全面支持了多用户筛选：
+- 访问 `http://<服务器IP>:3001`
+- 在 Dashboard 左上角会出现一个 **User / Job (OTEL_SERVICE_NAME)** 的下拉菜单。
+- 菜单中会自动列出所有上报过数据的团队成员名称（如 `claude-zhangsan`, `claude-lisi` 等）。
+- 你可以选择 **All** 查看团队总消耗，也可以单独选择某位成员查看其独立的 Token 使用量和花费。
 
 ---
 
