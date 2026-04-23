@@ -51,6 +51,19 @@ services:
     depends_on:
       - victoriametrics
 
+  # Serves the pre-rendered join.sh for team members: curl http://<IP>:<JOIN_PORT>/join.sh | bash
+  join-dist:
+    image: caddy:2-alpine
+    container_name: join-dist
+    volumes:
+      - ./join/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./join:/srv:ro
+    ports:
+      - "${HOST_BIND:-127.0.0.1}:${JOIN_PORT:-4320}:80"
+    networks:
+      - monitoring
+    restart: unless-stopped
+
 networks:
   monitoring:
     driver: bridge
