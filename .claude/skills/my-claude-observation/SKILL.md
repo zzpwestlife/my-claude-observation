@@ -60,9 +60,13 @@ docker compose version    # must be v2.x (not "docker-compose" v1)
 python3 --version         # needed for settings patching
 ```
 
-If Docker is missing, stop and print install instructions:
+If Docker binary is missing, stop and print install instructions:
 - macOS: "Install OrbStack (recommended) from https://orbstack.dev or Docker Desktop"
-- Linux: "sudo dnf install -y docker-ce docker-compose-plugin  (Rocky/CentOS) or sudo apt install docker.io docker-compose-plugin  (Ubuntu/Debian)"
+- Linux: `sudo dnf install -y docker-ce docker-compose-plugin` (Rocky/CentOS) or `sudo apt install docker.io docker-compose-plugin` (Ubuntu/Debian)
+
+If Docker binary exists but daemon is not running (error: `cannot connect to the Docker daemon`):
+- macOS: run `open -a OrbStack` (or `open -a Docker`), wait ~5s, then retry `docker info`
+- Linux: run `sudo systemctl start docker`, then retry
 
 ---
 
@@ -176,7 +180,12 @@ docker compose logs <container-name> --tail=30
 
 ## Phase 5 — Patch Claude Code Settings
 
-Inject telemetry environment variables into `~/.claude/ft-settings.json` using Python (safe JSON merge, no overwrite of existing fields):
+Before patching, backup the file:
+```bash
+cp ~/.claude/ft-settings.json ~/.claude/ft-settings.json.bak-$(date +%Y%m%d-%H%M%S) 2>/dev/null || true
+```
+
+Then inject telemetry environment variables using Python (safe JSON merge, does NOT overwrite existing fields):
 
 ```python
 import json, re, os
