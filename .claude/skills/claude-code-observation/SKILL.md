@@ -1,5 +1,5 @@
 ---
-name: my-claude-observation
+name: claude-code-observation
 description: |
   Deploy and operate the Claude Code observability stack (OTel + VictoriaMetrics + Grafana) via Docker Compose on your local machine.
 
@@ -13,20 +13,20 @@ description: |
     skip: "Grafana 怎么创建自定义 panel？" → 直接回答，不调用本 skill
 ---
 
-# My Claude Observation — Setup & Operations Skill
+# Claude Code Observation — Setup & Operations Skill
 
 Deploys a local monitoring stack that collects **Claude Code token usage and cost data** and visualizes it in Grafana. Everything runs in Docker on your own machine.
 
 **Data flow**: Claude Code → OTel Collector (`OTEL_PORT`) → VictoriaMetrics → Grafana (`GRAFANA_PORT`)
 
 > **Runtime Path Resolution (MANDATORY)**: When Claude Code loads this skill, it injects a header:
-> `Base directory for this skill: /absolute/path/to/.claude/skills/my-claude-observation`
+> `Base directory for this skill: /absolute/path/to/.claude/skills/claude-code-observation`
 > Capture this as `SKILL_DIR`. All asset reads use `$SKILL_DIR/assets/` as the base.
 > If the header is absent, auto-detect with:
 > ```bash
-> find ~/.claude /Users -name "SKILL.md" -path "*/my-claude-observation/*" 2>/dev/null | head -1 | xargs dirname
+> find ~/.claude /Users -name "SKILL.md" -path "*/claude-code-observation/*" 2>/dev/null | head -1 | xargs dirname
 > ```
-> If auto-detect also fails, ask the user: "What is the full path to the my-claude-observation skill directory?"
+> If auto-detect also fails, ask the user: "What is the full path to the claude-code-observation skill directory?"
 
 ---
 
@@ -107,7 +107,7 @@ ls "$SKILL_DIR/assets/otel-collector-config.yaml" && \
 ls "$SKILL_DIR/assets/grafana/dashboards/claudecode.json" && \
 echo "✔ Skill assets present"
 ```
-If any asset is missing, stop: "The skill assets at `$SKILL_DIR/assets/` appear incomplete. Please re-install the my-claude-observation skill from the source repository."
+If any asset is missing, stop: "The skill assets at `$SKILL_DIR/assets/` appear incomplete. Please re-install the claude-code-observation skill from the source repository."
 
 Ask the user where to create the project:
 
