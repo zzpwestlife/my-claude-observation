@@ -118,6 +118,14 @@ chmod +x <target>/start.sh
 touch <target>/join/.gitkeep
 ```
 
+Verify scaffold (quick sanity check before proceeding):
+```bash
+ls <target>/grafana/dashboards/claudecode.json && \
+ls <target>/docker-compose.yml && \
+echo "✔ Scaffold complete ($(ls <target> | wc -l | tr -d ' ') root entries)"
+```
+If any file is missing, re-read and re-write it from `$SKILL_DIR/assets/` before continuing.
+
 ---
 
 ## Phase 3 — Port Configuration & .env
