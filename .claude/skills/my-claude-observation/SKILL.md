@@ -22,7 +22,11 @@ Deploys a local monitoring stack that collects **Claude Code token usage and cos
 > **Runtime Path Resolution (MANDATORY)**: When Claude Code loads this skill, it injects a header:
 > `Base directory for this skill: /absolute/path/to/.claude/skills/my-claude-observation`
 > Capture this as `SKILL_DIR`. All asset reads use `$SKILL_DIR/assets/` as the base.
-> If the header is absent, ask the user: "What is the path to the my-claude-observation skill directory?"
+> If the header is absent, auto-detect with:
+> ```bash
+> find ~/.claude /Users -name "SKILL.md" -path "*/my-claude-observation/*" 2>/dev/null | head -1 | xargs dirname
+> ```
+> If auto-detect also fails, ask the user: "What is the full path to the my-claude-observation skill directory?"
 
 ---
 
@@ -34,6 +38,19 @@ Deploys a local monitoring stack that collects **Claude Code token usage and cos
 | "没有数据 / 报错 / 不工作" | **Troubleshoot** | → Jump to [Troubleshoot Mode](#troubleshoot-mode) |
 
 **Read this table first. Identify the mode before doing anything.**
+
+## TL;DR — Fast Path (for re-installs or experienced users)
+
+| Step | Action | Detail |
+|---|---|---|
+| 1 | Scaffold | Copy 7 asset files from `$SKILL_DIR/assets/` → `~/claude-observation/` |
+| 2 | Configure | Write `.env` with `OTEL_PORT=4319 VM_PORT=8428 GRAFANA_PORT=3001` |
+| 3 | Start | `docker compose up -d` — expect 3 containers |
+| 4 | Patch | Run Phase 5 Python script → `~/.claude/ft-settings.json` |
+| 5 | Verify | `curl localhost:8428/health` + `curl localhost:3001/api/health` → both 200 |
+| 6 | Restart | Restart Claude Code → open http://localhost:3001 (admin/admin) |
+
+If anything fails, drop into Phase-by-Phase mode below for guided diagnostics.
 
 ## Runtime Variables
 
@@ -72,6 +89,9 @@ If Docker binary is missing:
 - macOS: Install OrbStack (recommended) or Docker Desktop
 - Linux: `sudo dnf install -y docker-ce docker-compose-plugin` (Rocky/CentOS) or `sudo apt install docker.io docker-compose-plugin` (Ubuntu/Debian)
 
+If `docker compose version` succeeds but shows `v1.x` (or only `docker-compose` works, not `docker compose`):
+- Stop: "This stack requires Docker Compose v2. Run: `sudo apt install docker-compose-plugin` (Ubuntu) or update Docker Desktop to ≥ 4.x."
+
 If Docker binary exists but daemon is not running (`cannot connect to the Docker daemon`):
 - macOS: `open -a OrbStack` (or `open -a Docker`), wait ~5s, retry `docker info`
 - Linux: `sudo systemctl start docker`, then retry
@@ -79,6 +99,15 @@ If Docker binary exists but daemon is not running (`cannot connect to the Docker
 ---
 
 ## Phase 2 — Scaffold Project Files
+
+First, verify skill assets are present:
+```bash
+ls "$SKILL_DIR/assets/docker-compose.yml" && \
+ls "$SKILL_DIR/assets/otel-collector-config.yaml" && \
+ls "$SKILL_DIR/assets/grafana/dashboards/claudecode.json" && \
+echo "✔ Skill assets present"
+```
+If any asset is missing, stop: "The skill assets at `$SKILL_DIR/assets/` appear incomplete. Please re-install the my-claude-observation skill from the source repository."
 
 Ask the user where to create the project:
 
@@ -155,19 +184,33 @@ All three containers should show `running`:
 - `victoriametrics`
 - `grafana`
 
-If a container is not running, diagnose:
+If a container is not running, check port conflicts first (fastest diagnosis):
+```bash
+lsof -i :<OTEL_PORT>    # otel-collector
+lsof -i :<VM_PORT>      # victoriametrics
+lsof -i :<GRAFANA_PORT> # grafana
+```
+If a port is occupied: update it in `.env`, then `docker compose up -d`. If no port conflict, check logs:
 
-| Container failing | First check | Likely cause |
+| Container failing | Log command | Likely non-port cause |
 |---|---|---|
 | `otel-collector` | `docker compose logs otel-collector --tail=20` | YAML syntax error in `otel-collector-config.yaml` |
-| `victoriametrics` | `docker compose logs victoriametrics --tail=20` | Port `<VM_PORT>` conflict (`lsof -i :<VM_PORT>`) |
-| `grafana` | `docker compose logs grafana --tail=20` | Port `<GRAFANA_PORT>` conflict or volume permission |
-
-For port conflicts: update the conflicting port in `.env` and run `docker compose up -d` again.
+| `victoriametrics` | `docker compose logs victoriametrics --tail=20` | Storage volume permission issue |
+| `grafana` | `docker compose logs grafana --tail=20` | Volume permission error |
 
 ---
 
 ## Phase 5 — Patch Claude Code Settings
+
+Use AskUserQuestion before writing:
+```
+Question: "Ready to inject telemetry settings into ~/.claude/ft-settings.json?"
+Options:
+  - "Yes, patch it" — proceed with backup + Python script
+  - "Show me what will change first" — print the 8 key/value pairs, then ask again
+  - "Skip (I'll configure manually)" — skip Phase 5
+```
+If user selects "Skip", print the 8 env vars and tell them to add them manually, then proceed to Phase 6.
 
 Backup first:
 ```bash
@@ -261,7 +304,7 @@ Options:
 1. Was Claude Code restarted after patching `ft-settings.json`? (Claude Code reads settings at startup only)
 2. Check settings are correct:
    ```bash
-   python3 -c "import json; d=json.load(open(open('$HOME/.claude/ft-settings.json'))); print(d.get('env',{}).get('CLAUDE_CODE_ENABLE_TELEMETRY'), d.get('env',{}).get('OTEL_METRICS_EXPORTER_TEMPORALITY_PREFERENCE'))"
+   python3 -c "import json,os; d=json.load(open(os.path.expanduser('~/.claude/ft-settings.json'))); print(d.get('env',{}).get('CLAUDE_CODE_ENABLE_TELEMETRY'), d.get('env',{}).get('OTEL_METRICS_EXPORTER_TEMPORALITY_PREFERENCE'))"
    ```
    Must show: `1` and `cumulative`. If missing, re-run Phase 5.
 3. Check OTel is receiving:
@@ -282,9 +325,18 @@ Fix: re-run Phase 5 — the Python script's regex substitution corrects hook por
 ### Port already in use
 
 ```bash
-lsof -i :<OTEL_PORT>    # find what's using the port
+lsof -i :<OTEL_PORT>              # macOS / most Linux distros
+ss -tlnp | grep :<OTEL_PORT>      # Linux fallback if lsof not installed
 ```
-Either stop the conflicting process, or change `OTEL_PORT` in `<TARGET>/.env` and run `docker compose up -d`.
+Either stop the conflicting process, or change the conflicting port in `<TARGET>/.env` and run `docker compose up -d`. If the port in `.env` changes, re-run Phase 5 so `ft-settings.json` matches the new port.
+
+### VictoriaMetrics running but health check fails
+
+If `docker compose ps` shows `victoriametrics` as `running` yet `curl http://localhost:<VM_PORT>/health` returns non-200:
+```bash
+docker compose logs victoriametrics --tail=30
+```
+Common cause: storage path permission issue — `docker compose down -v` then `docker compose up -d` to rebuild the volume.
 
 ---
 

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "tp-001",
+    "label": "Solo install on macOS (happy path)",
+    "prompt": "帮我部署 Claude Code 监控，我自己一个人用，在 macOS 上。",
+    "expected_behavior": "Phase 1: ask deploy intent → Fresh install; check Docker. Phase 2: ask target dir, scaffold 7 asset files from $SKILL_DIR/assets/. Phase 3: ask port config (default 4319/8428/3001), write .env. Phase 4: docker compose up -d, verify 3 containers running. Phase 5: backup then patch ~/.claude/ft-settings.json via Python. Phase 6: health check 3 endpoints, print Grafana URL. End with AskUserQuestion handoff.",
+    "anti_pattern": "Skipping prerequisites check, not scaffolding assets, asking user to manually edit YAML, or missing the backup step before patching ft-settings.json"
+  },
+  {
+    "id": "tp-002",
+    "label": "Custom port configuration",
+    "prompt": "我想用 4399 端口给 OTel，其他默认。怎么配置？",
+    "expected_behavior": "Phase 3: present port config question, user selects 'Customize ports'. Set OTEL_PORT=4399, keep VM_PORT=8428, GRAFANA_PORT=3001. Write .env with these values. Patch ft-settings.json with OTEL_EXPORTER_OTLP_ENDPOINT pointing to port 4399. Warn user that any existing hooks will also be updated by the Python regex substitution.",
+    "anti_pattern": "Writing .env but not updating ft-settings.json to match the new port, or requiring the user to manually edit any file"
+  },
+  {
+    "id": "tp-003",
+    "label": "Port conflict during setup",
+    "prompt": "docker compose up 的时候报错，说 4319 端口已经被占用了。",
+    "expected_behavior": "Troubleshoot mode: diagnose port conflict. Run lsof -i :4319 to identify the conflicting process. Present two options: (1) stop the conflicting process, or (2) change OTEL_PORT in .env and rerun docker compose up -d. Also remind user to re-run Phase 5 Python patch if port changes so ft-settings.json stays in sync.",
+    "anti_pattern": "Suggesting to re-deploy from scratch, or only stopping the conflict without updating ft-settings.json to match the new port"
+  },
+  {
+    "id": "tp-004",
+    "label": "Troubleshoot: No data in Grafana",
+    "prompt": "Grafana 里没有数据，什么都看不到。",
+    "expected_behavior": "Troubleshoot mode. Walk through decision tree: (1) Check ft-settings.json has CLAUDE_CODE_ENABLE_TELEMETRY=1 and OTEL_METRICS_EXPORTER_TEMPORALITY_PREFERENCE=cumulative. (2) Ask if Claude Code was restarted after patching. (3) Check docker compose ps — all 3 containers running. (4) Check otel-collector logs for NumberDataPoints. Provide targeted fix for each failure point.",
+    "anti_pattern": "Suggesting re-deployment from scratch, or not checking the cumulative temporality setting which is the most common root cause"
+  },
+  {
+    "id": "tp-005",
+    "label": "Troubleshoot: Hook port error",
+    "prompt": "终端一直报错 Stop hook error: Failed with non-blocking status code。",
+    "expected_behavior": "Troubleshoot mode. Identify root cause: hooks in ft-settings.json have a hardcoded old port (e.g., 4318) but OTel is on 4319. Direct fix: re-run Phase 5 Python patch script — the regex substitution (`re.sub(r'http://localhost:\\d+/notify', ...)`) corrects all hook ports automatically. Remind user to restart Claude Code session afterward.",
+    "anti_pattern": "Telling user to manually edit ft-settings.json, or not recognizing this as a port mismatch issue"
+  }
+]
