@@ -196,6 +196,8 @@ docker compose logs <container-name> --tail=30
 
 ## Phase 5 — Patch Claude Code Settings
 
+> **Server mode SKIP**: If deploying in Server mode (Linux, `HOST_BIND=0.0.0.0`), skip this entire phase. The server machine does not run Claude Code — team members patch their own machines via `join.sh`.
+
 Before patching, backup the file:
 ```bash
 cp ~/.claude/ft-settings.json ~/.claude/ft-settings.json.bak-$(date +%Y%m%d-%H%M%S) 2>/dev/null || true
@@ -268,15 +270,36 @@ curl -s -o /dev/null -w "%{http_code}" http://localhost:<GRAFANA_PORT>/api/healt
 
 Expected: all return `200`.
 
-Print summary:
+Print summary — branch by mode:
+
+**Solo mode:**
 ```
-✔ Stack is running
-✔ Claude Code settings patched
+✔ Stack is running (4 containers Up)
+✔ Claude Code settings patched → ~/.claude/ft-settings.json
 
 Grafana: http://localhost:<GRAFANA_PORT>  (admin / admin)
   → Dashboards → Applications → Claude Code Metrics
 
 Next: Restart Claude Code, send a few messages, wait ~15s, then refresh Grafana.
+```
+
+**Server mode:**
+```
+✔ Stack is running (4 containers Up)
+✔ join-dist serving at http://<SERVER_IP>:<JOIN_PORT>/join.sh
+
+Team member onboarding (run on each member's machine):
+  curl -fsSL http://<SERVER_IP>:<JOIN_PORT>/join.sh | bash
+
+Grafana: http://<SERVER_IP>:<GRAFANA_PORT>  (admin / admin)
+```
+
+Also print firewall commands (Server mode only, Rocky/CentOS Linux):
+```bash
+sudo firewall-cmd --permanent --add-port=<OTEL_PORT>/tcp
+sudo firewall-cmd --permanent --add-port=<GRAFANA_PORT>/tcp
+sudo firewall-cmd --permanent --add-port=<JOIN_PORT>/tcp
+sudo firewall-cmd --reload
 ```
 
 ---
