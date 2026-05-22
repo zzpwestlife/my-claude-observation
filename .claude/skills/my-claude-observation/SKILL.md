@@ -1,6 +1,16 @@
 ---
 name: my-claude-observation
-description: Deploy and operate the Claude Code observability stack (OTel Collector + VictoriaMetrics + Grafana) via Docker Compose. Guides setup, Claude config injection, team onboarding, and troubleshooting. Trigger keywords: 部署监控, 观测系统, claude code metrics, token monitoring, grafana, otel, setup observability.
+description: |
+  Deploy and operate the Claude Code observability stack (OTel + VictoriaMetrics + Grafana) via Docker Compose.
+
+  Invoke when: user wants Claude Code token/cost monitoring; says 部署监控 / token monitoring / setup observability / 接入OTel / grafana; asks how to join a team monitoring server.
+
+  Do not use when: user asks a generic Docker or Grafana question unrelated to Claude Code; user already has the stack running and only asks a Prometheus/PromQL question; user is debugging a non-Claude-Code OTel pipeline.
+
+  Examples:
+    invoke: "帮我部署 Claude Code 监控，macOS 单人用" → run Phase 1-6 Solo flow
+    invoke: "我想接入团队的监控服务器，IP 是 10.0.0.5" → run Join mode
+    skip: "Grafana 怎么创建自定义 panel？" → 直接回答，不调用本 skill
 ---
 
 # My Claude Observation — Setup & Operations Skill
