@@ -37,6 +37,22 @@ This skill deploys a local monitoring stack that collects **Claude Code token us
 
 **Read this table first. Do not proceed to Phase 1 until the mode is identified.**
 
+## Runtime Variables
+
+These variables are resolved during execution and substituted wherever `<var>` appears:
+
+| Variable | Resolved in | Default |
+|---|---|---|
+| `SKILL_DIR` | Injected header at skill load | *(from "Base directory" line)* |
+| `TARGET` | Phase 2 (user picks directory) | `~/claude-observation` |
+| `OTEL_PORT` | Phase 3 | `4319` |
+| `VM_PORT` | Phase 3 | `8428` |
+| `GRAFANA_PORT` | Phase 3 | `3001` |
+| `JOIN_PORT` | Phase 3 | `4320` |
+| `SERVER_IP` | Phase 3 (auto-detected) | `127.0.0.1` |
+
+Wherever the skill writes `<target>` or `<OTEL_PORT>`, substitute the resolved value before executing.
+
 ---
 
 ## Phase 1 — Pre-flight Check
