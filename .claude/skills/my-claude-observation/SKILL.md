@@ -187,10 +187,16 @@ All four containers should show `running`:
 - `grafana`
 - `join-dist`
 
-If any container is not running, check logs:
-```bash
-docker compose logs <container-name> --tail=30
-```
+If any container is not running, diagnose by container:
+
+| Container failing | First check | Likely cause |
+|---|---|---|
+| `otel-collector` | `docker compose logs otel-collector --tail=20` | YAML syntax error in `otel-collector-config.yaml` |
+| `victoriametrics` | `docker compose logs victoriametrics --tail=20` | Port `<VM_PORT>` conflict (`lsof -i :<VM_PORT>`) |
+| `grafana` | `docker compose logs grafana --tail=20` | Port `<GRAFANA_PORT>` conflict or volume permission issue |
+| `join-dist` | `docker compose logs join-dist --tail=20` | Port `<JOIN_PORT>` conflict or Caddyfile syntax error |
+
+For port conflicts: change the conflicting port in `.env` and run `docker compose up -d` again.
 
 ---
 
