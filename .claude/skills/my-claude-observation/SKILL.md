@@ -26,13 +26,16 @@ This skill deploys a local monitoring stack that collects **Claude Code token us
 
 ---
 
-## Trigger Conditions
+## Mode Dispatch
 
-Invoke this skill when the user:
-- Wants to monitor Claude Code token/cost usage
-- Says "部署监控", "接入 OTel", "setup claude metrics", "token monitoring", "observability"
-- Asks about deploying/troubleshooting Grafana, VictoriaMetrics, or OTel for Claude Code
-- Asks a team member how to join/connect to an existing monitoring server
+| User says… | Mode | Entry point |
+|---|---|---|
+| "部署监控 / deploy monitoring / macOS单人" | **Solo** | Phase 1 → 2 → 3 → 4 → 5 → 6 |
+| "服务器部署 / 团队共用 / Linux server" | **Server** | Phase 1 → 2 → 3 (HOST_BIND=0.0.0.0) → 4 → 5 → 6 |
+| "我要接入 / join / 服务器 IP 是 X" | **Join** | → Jump to [Join Mode](#join-mode) |
+| "没有数据 / 报错 / 不工作" | **Troubleshoot** | → Jump to [Troubleshoot Mode](#troubleshoot-mode) |
+
+**Read this table first. Do not proceed to Phase 1 until the mode is identified.**
 
 ---
 
