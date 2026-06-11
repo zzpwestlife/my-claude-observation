@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "bugs": [
+    {
+      "id": "bug-001",
+      "timestamp": "2026-05-22T07:16:35.761Z",
+      "error_message": "Incorrect value in code",
+      "file": ".claude/skills/my-claude-observation/SKILL.md",
+      "root_cause": "Had 's `",
+      "fix": "Changed to `$SKILL_DIR/assets/`",
+      "tags": [
+        "auto-detected",
+        "wrong-value",
+        "md"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-05-22T07:16:35.761Z"
+    },
+    {
+      "id": "bug-002",
+      "timestamp": "2026-05-22T07:24:05.305Z",
+      "error_message": "Significant refactor of ",
+      "file": ".claude/skills/my-claude-observation/SKILL.md",
+      "root_cause": "6 lines replaced/restructured",
+      "fix": "Rewrote 13→16 lines (6 removed) | Also: If Docker is missing, stop and print install instr; - Linux: \"sudo dnf install -y docker-ce docker-com",
+      "tags": [
+        "auto-detected",
+        "refactor",
+        "md"
+      ],
+      "related_bugs": [],
+      "occurrences": 2,
+      "last_seen": "2026-05-22T07:25:28.044Z"
+    },
+    {
+      "id": "bug-003",
+      "timestamp": "2026-05-22T07:30:29.611Z",
+      "error_message": "Significant refactor of ",
+      "file": ".claude/skills/my-claude-observation/SKILL.md",
+      "root_cause": "3 lines replaced/restructured",
+      "fix": "Rewrote 10→31 lines (3 removed) | Also: If any container is not running, check logs:; ```bash",
+      "tags": [
+        "auto-detected",
+        "refactor",
+        "md"
+      ],
+      "related_bugs": [],
+      "occurrences": 2,
+      "last_seen": "2026-05-22T07:31:01.036Z"
+    },
+    {
+      "id": "bug-004",
+      "timestamp": "2026-05-22T07:44:51.324Z",
+      "error_message": "Significant refactor of ",
+      "file": ".claude/skills/my-claude-observation/SKILL.md",
+      "root_cause": "2 lines replaced/restructured",
+      "fix": "Rewrote 6→15 lines (2 removed)",
+      "tags": [
+        "auto-detected",
+        "refactor",
+        "md"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-05-22T07:44:51.324Z"
+    },
+    {
+      "id": "bug-005",
+      "timestamp": "2026-05-22T07:46:58.717Z",
+      "error_message": "Incorrect value in code",
+      "file": ".claude/skills/my-claude-observation/SKILL.md",
+      "root_cause": "Had \"import json; d=json.load(open(open('",
+      "fix": "Changed to \"import json,os; d=json.load(open(os.path.expandus",
+      "tags": [
+        "auto-detected",
+        "wrong-value",
+        "md"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-05-22T07:46:58.717Z"
+    }
+  ]
+}
