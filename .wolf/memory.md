@@ -10,6 +10,8 @@
 
 | Time | Action | File(s) | Outcome | ~Tokens |
 |------|--------|---------|---------|--------|
+| 09:47 | 修正 VictoriaMetrics 诊断查询 URL：占位符 `<7天前>` → `now-7d`，给出 curl 示例 | — | 用户可执行 | ~200 |
+| 09:45 | 排查 Grafana Input Tokens 1-5x 低估问题；嫌疑 1: Collector 重启 counter reset；嫌疑 2: increase() 外推误差；给出 3 步诊断路径 | grafana/dashboards/claudecode.json, otel-collector-config.yaml | 分析完成，等用户诊断确认 | ~3k |
 | 14:27 | Created .claude/skills/design-first/SKILL.md | — | ~1563 |
 | 14:30 | Created .claude/skills/design-first/test-prompts.json | — | ~612 |
 | 14:31 | Session end: 2 writes across 2 files (SKILL.md, test-prompts.json) | 2 reads | ~3008 tok |
@@ -87,3 +89,179 @@
 | 16:05 | Edited .claude/skills/my-claude-observation/SKILL.md | inline fix | ~7 |
 | 16:06 | Session end: 3 writes across 1 files (SKILL.md) | 1 reads | ~3098 tok |
 | 16:06 | Session end: 3 writes across 1 files (SKILL.md) | 1 reads | ~3098 tok |
+
+## Session: 2026-07-03 15:17
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-07-03 15:20
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-07-03 15:20
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-07-03 15:36
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 15:43 | Edited ../../.zshrc | 5→5 lines | ~60 |
+| 15:43 | Edited ../../.zshrc | 8→6 lines | ~60 |
+| 15:43 | Grafana Grafana 登录锁定已修复（restart），~/.zshrc OTEL 配置修正（4317 grpc → 4319 http/json，移除冲突 Opik 块） | .zshrc, grafana | done | ~3k |
+| 15:43 | Session end: 2 writes across 1 files (.zshrc) | 1 reads | ~128 tok |
+
+## Session: 2026-07-03 15:43
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-07-03 15:44
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 15:46 | 修复 OTEL env：写入 ~/.zprofile + launchctl setenv 注入 GUI 进程环境，端口 4319 http/json | ~/.zprofile | done | ~1k |
+
+## Session: 2026-07-03 15:46
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-07-03 15:47
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-07-03 15:47
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-07-03 15:49
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-07-03 15:49
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-07-03 15:50
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-07-03 15:51
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-07-03 15:51
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 15:52 | 全链路验证通过：OTel 收到 claude-code metrics，Victoria labels 正常，Grafana 数据恢复 | — | done | ~1k |
+
+## Session: 2026-07-09 18:37
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-07-10 09:16
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 09:20 | Created ../../.claude/plans/grafana-input-breezy-ladybug.md | — | ~643 |
+| 09:31 | Session end: 1 writes across 1 files (grafana-input-breezy-ladybug.md) | 0 reads | ~689 tok |
+
+## Session: 2026-07-10 09:32
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-07-10 09:36
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 10:16 | Edited ../../.claude/plans/grafana-input-breezy-ladybug.md | reduced (-15 lines) | ~631 |
+
+## Session: 2026-07-10 10:17
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-07-10 10:19
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-07-10 10:21
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-07-10 11:22
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-07-10 11:23
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-07-10 11:25
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-07-10 11:35
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 11:36 | Edited grafana/dashboards/claudecode.json | inline fix | ~19 |
+
+## Session: 2026-07-10 11:37
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-07-10 11:38
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-07-10 11:40
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-07-10 11:42
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 11:42 | 修复 Grafana Input Tokens 面板口径低估问题：panel 10 重命名为 "Input Tokens (non-cache)"，新增 panel 50 "Total Input Tokens"（宽口径 input+cacheRead+cacheCreation），4 面板 w 收窄 6→5 腾出空间 | grafana/dashboards/claudecode.json | done | ~3000 |
+
+## Session: 2026-07-10 11:44
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-07-10 11:47
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-07-10 11:48
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-07-13 09:06
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|

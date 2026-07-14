@@ -1,7 +1,15 @@
 # anatomy.md
 
-> Auto-maintained by OpenWolf. Last scanned: 2026-05-22T08:05:59.399Z
-> Files: 142 tracked | Anatomy hits: 0 | Misses: 0
+> Auto-maintained by OpenWolf. Last scanned: 2026-07-10T03:36:29.595Z
+> Files: 144 tracked | Anatomy hits: 0 | Misses: 0
+
+## ../../
+
+- `.zshrc` — Amazon Q pre block. Keep at the top of this file. (~1679 tok)
+
+## ../../.claude/plans/
+
+- `grafana-input-breezy-ladybug.md` — Context (~591 tok)
 
 ## ./
 
@@ -178,7 +186,7 @@
 ## .claude/skills/my-claude-observation/
 
 - `assets/docker-compose.yml` — All 4 Docker services; copy of project root file (~300 tok)
-- `assets/grafana/dashboards/claudecode.json` — Full Grafana dashboard JSON (~17331 tok)
+- `assets/grafana/dashboards/claudecode.json` — (stale entry — file does not exist on disk)
 - `assets/grafana/provisioning/dashboards/dashboards.yaml` — Grafana dashboard provisioner (~60 tok)
 - `assets/grafana/provisioning/datasources/victoriametrics.yaml` — VictoriaMetrics datasource (~50 tok)
 - `assets/join/Caddyfile` — Caddy static file server for join.sh distribution (~30 tok)
@@ -278,7 +286,7 @@
 
 ## grafana/dashboards/
 
-- `claudecode.json` (~17331 tok)
+- `claudecode.json` (~17337 tok)
 
 ## grafana/provisioning/dashboards/
 

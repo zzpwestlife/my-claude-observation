@@ -1,4 +1,11 @@
 {
+  "env": {
+    "TRACE_TO_LANGFUSE": "true",
+    "LANGFUSE_PUBLIC_KEY": "pk-lf-a1ba75ae-11be-4962-83de-54df2bbe0094",
+    "LANGFUSE_SECRET_KEY": "sk-lf-3fe8c659-5231-422c-a3df-5d742b7afa47",
+    "LANGFUSE_BASE_URL": "http://localhost:3000",
+    "CC_LANGFUSE_DEBUG": "true"
+  },
   "permissions": {
     "allow": [
       "Bash(npm:*)",
@@ -15,7 +22,11 @@
       "Bash(go:*)",
       "Bash(test:*)",
       "mcp__filesystem__list_directory",
-      "Bash(pip3 install:*)"
+      "Bash(pip3 install:*)",
+      "mcp__plugin_context-mode_context-mode__ctx_batch_execute",
+      "mcp__plugin_context-mode_context-mode__ctx_execute",
+      "mcp__filesystem__read_text_file",
+      "mcp__filesystem__edit_file"
     ]
   },
   "hooks": {
@@ -30,12 +41,5 @@
         ]
       }
     ]
-  },
-  "env": {
-    "TRACE_TO_LANGFUSE": "true",
-    "LANGFUSE_PUBLIC_KEY": "pk-lf-a1ba75ae-11be-4962-83de-54df2bbe0094",
-    "LANGFUSE_SECRET_KEY": "sk-lf-3fe8c659-5231-422c-a3df-5d742b7afa47",
-    "LANGFUSE_BASE_URL": "http://localhost:3000",
-    "CC_LANGFUSE_DEBUG": "true"
   }
 }

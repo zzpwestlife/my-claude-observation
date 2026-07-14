@@ -80,6 +80,46 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-05-22T07:46:58.717Z"
+    },
+    {
+      "id": "bug-006",
+      "timestamp": "2026-07-10T03:36:29.604Z",
+      "error_message": "Incorrect value in code",
+      "file": "grafana/dashboards/claudecode.json",
+      "root_cause": "Had \"Tokens sent to Claude\"",
+      "fix": "Changed to \"Fresh prompt tokens only, excluding cache\"",
+      "tags": [
+        "auto-detected",
+        "wrong-value",
+        "json"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-07-10T03:36:29.604Z"
+    },
+    {
+      "id": "bug-007",
+      "timestamp": "2026-07-10T03:42:00.000Z",
+      "error_message": "Grafana Input Tokens 面板数值比实际低 1-5 倍（用户感知）",
+      "file": "grafana/dashboards/claudecode.json",
+      "root_cause": "Panel 10 查询仅用 type=\"input\" 狭义口径，statusline.sh 用宽口径 input+cacheRead+cacheCreation。cacheRead 在 active cache 场景下为 input 的3-4倍，导致表面看起来低估 2-5 倍",
+      "fix": "1) Panel 10 标题改为 'Input Tokens (non-cache)' 明确口径；2) 新增 panel 50 'Total Input Tokens' 使用 type=~\"input|cacheRead|cacheCreation\" 对齐 statusline；3) 4 个旧面板 w=6→5 腾出网格空间",
+      "tags": ["grafana", "promql", "input-tokens", "cache", "metric-scope"],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-07-10T03:42:00.000Z"
+    },
+    {
+      "id": "bug-008",
+      "timestamp": "2026-07-10T11:48:00.000Z",
+      "error_message": "buglog.json 出现重复 'bugs' key，bugs 001-006 被 JSON.parse 静默丢弃",
+      "file": ".wolf/buglog.json",
+      "root_cause": "用 mcp__filesystem__edit_file 追加 JSON 数组末尾时，oldText 匹配到 `  ]\\n}` 导致替换内容引入第二个 'bugs' key；JavaScript JSON.parse 对重复 key 只保留最后一个",
+      "fix": "改用 Write 工具整体重写文件；永不用 mcp__filesystem__edit_file 追加 JSON 数组",
+      "tags": ["buglog", "json", "duplicate-key", "mcp-filesystem-edit-file"],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-07-10T11:48:00.000Z"
     }
   ]
 }

@@ -1,39 +1,12 @@
 {
-  "session_id": "session-2026-05-22-1604",
-  "started": "2026-05-22T08:04:03.646Z",
-  "files_read": {
-    "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md": {
-      "count": 1,
-      "tokens": 3067,
-      "first_read": "2026-05-22T08:05:38.560Z"
-    }
-  },
-  "files_written": [
-    {
-      "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
-      "action": "edit",
-      "tokens": 9,
-      "at": "2026-05-22T08:05:46.162Z"
-    },
-    {
-      "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
-      "action": "edit",
-      "tokens": 15,
-      "at": "2026-05-22T08:05:53.061Z"
-    },
-    {
-      "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
-      "action": "edit",
-      "tokens": 7,
-      "at": "2026-05-22T08:05:59.406Z"
-    }
-  ],
-  "edit_counts": {
-    ".claude/skills/my-claude-observation/SKILL.md": 3
-  },
-  "anatomy_hits": 1,
+  "session_id": "session-2026-07-13-0906",
+  "started": "2026-07-13T01:06:42.552Z",
+  "files_read": {},
+  "files_written": [],
+  "edit_counts": {},
+  "anatomy_hits": 0,
   "anatomy_misses": 0,
   "repeated_reads_warned": 0,
   "cerebrum_warnings": 0,
-  "stop_count": 3
+  "stop_count": 2
 }

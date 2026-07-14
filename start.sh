@@ -44,7 +44,7 @@ if ! command -v docker &> /dev/null; then
 fi
 
 echo -e "\n${BLUE}>>> 正在启动 Docker 容器...${NC}"
-docker compose up -d
+docker compose -p claude-observation up -d
 
 echo -e "\n${GREEN}======================================================================${NC}"
 echo -e "${GREEN}服务已成功启动！${NC}"

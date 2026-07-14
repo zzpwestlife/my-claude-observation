@@ -2,14 +2,14 @@
   "version": 1,
   "created_at": "2026-05-20T06:23:45.475Z",
   "lifetime": {
-    "total_tokens_estimated": 48950,
-    "total_reads": 19,
-    "total_writes": 56,
-    "total_sessions": 8,
-    "anatomy_hits": 14,
-    "anatomy_misses": 5,
+    "total_tokens_estimated": 53569,
+    "total_reads": 25,
+    "total_writes": 59,
+    "total_sessions": 41,
+    "anatomy_hits": 18,
+    "anatomy_misses": 7,
     "repeated_reads_blocked": 31,
-    "estimated_savings_vs_bare_cli": 108006
+    "estimated_savings_vs_bare_cli": 108806
   },
   "sessions": [
     {
@@ -574,6 +574,138 @@
         "writes_count": 3,
         "repeated_reads_blocked": 0,
         "anatomy_lookups": 1
+      }
+    },
+    {
+      "id": "session-2026-07-03-1517",
+      "started": "2026-07-03T07:17:28.003Z",
+      "ended": "2026-07-03T07:18:02.661Z",
+      "reads": [
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/langfuse 本地部署配置.md",
+          "tokens_estimated": 1288,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/docker-compose.yml",
+          "tokens_estimated": 613,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [],
+      "totals": {
+        "input_tokens_estimated": 1901,
+        "output_tokens_estimated": 0,
+        "reads_count": 2,
+        "writes_count": 0,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 2
+      }
+    },
+    {
+      "id": "session-2026-07-03-1517",
+      "started": "2026-07-03T07:17:28.003Z",
+      "ended": "2026-07-03T07:19:22.185Z",
+      "reads": [
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/langfuse 本地部署配置.md",
+          "tokens_estimated": 1288,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/docker-compose.yml",
+          "tokens_estimated": 613,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [],
+      "totals": {
+        "input_tokens_estimated": 1901,
+        "output_tokens_estimated": 0,
+        "reads_count": 2,
+        "writes_count": 0,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 2
+      }
+    },
+    {
+      "id": "session-2026-07-03-1536",
+      "started": "2026-07-03T07:36:24.023Z",
+      "ended": "2026-07-03T07:43:42.305Z",
+      "reads": [
+        {
+          "file": "/Users/admin/.zshrc",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "/Users/admin/.zshrc",
+          "tokens_estimated": 64,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/.zshrc",
+          "tokens_estimated": 64,
+          "action": "edit"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 0,
+        "output_tokens_estimated": 128,
+        "reads_count": 1,
+        "writes_count": 2,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 0
+      }
+    },
+    {
+      "id": "session-2026-07-03-1551",
+      "started": "2026-07-03T07:51:28.854Z",
+      "ended": "2026-07-03T07:56:38.573Z",
+      "reads": [
+        {
+          "file": "/Users/admin/.claude/skills/claude-code-observation/SKILL.md",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [],
+      "totals": {
+        "input_tokens_estimated": 0,
+        "output_tokens_estimated": 0,
+        "reads_count": 1,
+        "writes_count": 0,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 0
+      }
+    },
+    {
+      "id": "session-2026-07-10-0916",
+      "started": "2026-07-10T01:16:53.992Z",
+      "ended": "2026-07-10T01:31:05.993Z",
+      "reads": [],
+      "writes": [
+        {
+          "file": "/Users/admin/.claude/plans/grafana-input-breezy-ladybug.md",
+          "tokens_estimated": 689,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 0,
+        "output_tokens_estimated": 689,
+        "reads_count": 0,
+        "writes_count": 1,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 0
       }
     }
   ],

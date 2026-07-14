@@ -488,7 +488,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "Tokens sent to Claude",
+      "description": "Fresh prompt tokens only, excluding cache",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -509,7 +509,7 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 6,
+        "w": 5,
         "x": 0,
         "y": 6
       },
@@ -543,7 +543,7 @@
           "refId": "A"
         }
       ],
-      "title": "Input Tokens",
+      "title": "Input Tokens (non-cache)",
       "type": "stat"
     },
     {
@@ -572,8 +572,8 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 6,
-        "x": 6,
+        "w": 5,
+        "x": 5,
         "y": 6
       },
       "id": 11,
@@ -635,8 +635,8 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 6,
-        "x": 12,
+        "w": 5,
+        "x": 10,
         "y": 6
       },
       "id": 12,
@@ -698,8 +698,8 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 6,
-        "x": 18,
+        "w": 5,
+        "x": 15,
         "y": 6
       },
       "id": 13,
@@ -733,6 +733,18 @@
         }
       ],
       "title": "Cache Creation",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "${datasource}"},
+      "description": "Total tokens sent to Claude including cache reads and cache creation",
+      "fieldConfig": {"defaults": {"color": {"mode": "thresholds"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "light-blue"}]}, "unit": "short"}, "overrides": []},
+      "gridPos": {"h": 4, "w": 4, "x": 20, "y": 6},
+      "id": 50,
+      "options": {"colorMode": "value", "graphMode": "area", "justifyMode": "center", "orientation": "auto", "percentChangeColorMode": "standard", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "showPercentChange": false, "textMode": "auto", "wideLayout": true},
+      "pluginVersion": "11.6.0",
+      "targets": [{"datasource": {"type": "prometheus", "uid": "${datasource}"}, "expr": "sum(increase(claude_code_token_usage_tokens_total{type=~\"input|cacheRead|cacheCreation\", job=~\"$job\"}[$__range]))", "instant": true, "refId": "A"}],
+      "title": "Total Input Tokens",
       "type": "stat"
     },
     {
@@ -2496,7 +2508,7 @@
     ]
   },
   "time": {
-    "from": "now-21d",
+    "from": "now-24h",
     "to": "now"
   },
   "timepicker": {
