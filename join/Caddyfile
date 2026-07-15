@@ -1,0 +1,11 @@
+# INPUT: HTTP GET /join.sh from team members
+# OUTPUT: static join.sh rendered at deploy time
+# POS: my-claude-observation/join/Caddyfile
+:80 {
+	root * /srv
+	file_server
+	log {
+		output stdout
+		format console
+	}
+}

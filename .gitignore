@@ -3,4 +3,5 @@
 .DS_Store
 CLAUDE.md
 docs
-
+.env
+/.wolf

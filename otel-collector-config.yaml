@@ -6,6 +6,10 @@ receivers:
 
 processors:
   batch:
+    timeout: 5s
+    send_batch_size: 100
+  deltatocumulative:
+    max_stale: 5m
 
 exporters:
   debug:
@@ -29,5 +33,9 @@ service:
   pipelines:
     metrics:
       receivers: [otlp]
+      processors: [deltatocumulative, batch]
+      exporters: [prometheusremotewrite, debug]
+    logs:
+      receivers: [otlp]
       processors: [batch]
-      exporters: [debug, prometheusremotewrite]
+      exporters: [debug]

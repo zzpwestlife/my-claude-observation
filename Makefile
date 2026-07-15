@@ -1,5 +1,7 @@
 .PHONY: help install start stop status logs clean test-session session-viewer
 
+PROJECT_NAME := claude-observation
+
 help: ## Show this help
 	@echo "Claude Code Observation Project Makefile"
 	@echo ""
@@ -20,22 +22,22 @@ start: ## Start the monitoring stack
 		echo "Warning: .env not found. Running make install first..."; \
 		./setup.sh; \
 	fi
-	docker compose up -d
+	docker compose -p $(PROJECT_NAME) up -d
 	@echo "Monitoring stack started. Run 'make status' to check."
 
 stop: ## Stop the monitoring stack
-	docker compose stop
+	docker compose -p $(PROJECT_NAME) stop
 
 status: ## View container status
-	docker compose ps
+	docker compose -p $(PROJECT_NAME) ps
 
 logs: ## View container logs
-	docker compose logs -f
+	docker compose -p $(PROJECT_NAME) logs -f
 
 clean: ## Stop and remove containers and volumes
 	@read -p "Are you sure you want to delete all data? [y/N] " ans && \
 	if [ "$$ans" = "y" ] || [ "$$ans" = "Y" ]; then \
-		docker compose down -v; \
+		docker compose -p $(PROJECT_NAME) down -v; \
 		echo "All containers and volumes removed."; \
 	else \
 		echo "Aborted."; \

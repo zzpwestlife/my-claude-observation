@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# INPUT: rendered by setup.sh with SERVER_IP/OTEL_PORT/GRAFANA_PORT
+# OUTPUT: idempotently patch ~/.claude/ft-settings.json + health check
+# POS: my-claude-observation/join/join.sh (rendered from join.sh.tmpl)
+set -euo pipefail
+
+# Rendered at deploy time by setup.sh (do not edit manually)
+SERVER_IP="__SERVER_IP__"
+OTEL_PORT="__OTEL_PORT__"
+GRAFANA_PORT="__GRAFANA_PORT__"
+
+OTEL_ENDPOINT="http://${SERVER_IP}:${OTEL_PORT}"
+GRAFANA_URL="http://${SERVER_IP}:${GRAFANA_PORT}"
+SETTINGS="${HOME}/.claude/ft-settings.json"
+
+red()   { printf '\033[0;31m%s\033[0m\n' "$*"; }
+green() { printf '\033[0;32m%s\033[0m\n' "$*"; }
+cyan()  { printf '\033[0;36m%s\033[0m\n' "$*"; }
+
+case "$(uname -s)" in
+	Darwin|Linux) ;;
+	*) red "[ERROR] Unsupported OS: $(uname -s). Only macOS/Linux are supported."; exit 1 ;;
+esac
+
+command -v python3 >/dev/null 2>&1 || { red "[ERROR] python3 is required."; exit 1; }
+command -v curl    >/dev/null 2>&1 || { red "[ERROR] curl is required.";    exit 1; }
+
+# Compute client fingerprint (prevents data collision across teammates with same username)
+if [ "$(uname -s)" = "Darwin" ]; then
+	CLIENT_IP=$(ipconfig getifaddr en0 2>/dev/null || ipconfig getifaddr en1 2>/dev/null || echo "unknown")
+else
+	CLIENT_IP=$(hostname -I 2>/dev/null | awk '{print $1}')
+	CLIENT_IP=${CLIENT_IP:-unknown}
+fi
+CLIENT_HOST=$(hostname | cut -d. -f1)
+SERVICE_NAME="claude-$(whoami)@${CLIENT_HOST}(${CLIENT_IP})"
+RESOURCE_ATTRS="client.ip=${CLIENT_IP}"
+
+mkdir -p "${HOME}/.claude"
+if [ ! -f "${SETTINGS}" ]; then
+	echo '{}' > "${SETTINGS}"
+	cyan "[INFO] Created ${SETTINGS}"
+	BACKUP=""
+else
+	BACKUP="${SETTINGS}.bak-$(date +%s)"
+	cp "${SETTINGS}" "${BACKUP}"
+	cyan "[INFO] Backed up to ${BACKUP}"
+fi
+
+restore_and_exit() {
+	if [ -n "${BACKUP}" ] && [ -f "${BACKUP}" ]; then
+		mv "${BACKUP}" "${SETTINGS}"
+		red "[ROLLBACK] Restored ${SETTINGS} from backup."
+	fi
+	exit 1
+}
+
+python3 - "${SETTINGS}" "${OTEL_ENDPOINT}" "${OTEL_PORT}" "${SERVICE_NAME}" "${RESOURCE_ATTRS}" <<'PY' || { red "[ERROR] Failed to patch ${SETTINGS} (invalid JSON?)."; restore_and_exit; }
+import json, sys, re
+path, endpoint, otel_port, service_name, resource_attrs = sys.argv[1:6]
+try:
+    with open(path) as f:
+        data = json.load(f)
+except Exception as e:
+    print(f"[ERROR] {e}", file=sys.stderr)
+    sys.exit(1)
+if not isinstance(data, dict):
+    print("[ERROR] ft-settings.json root is not an object.", file=sys.stderr)
+    sys.exit(1)
+env = data.setdefault("env", {})
+env.update({
+    "CLAUDE_CODE_ENABLE_TELEMETRY": "1",
+    "OTEL_EXPORTER_OTLP_ENDPOINT": endpoint,
+    "OTEL_EXPORTER_OTLP_PROTOCOL": "http/json",
+    "OTEL_METRICS_EXPORTER": "otlp",
+    "OTEL_LOGS_EXPORTER": "otlp",
+    "OTEL_METRICS_EXPORTER_TEMPORALITY_PREFERENCE": "cumulative",
+    "OTEL_METRIC_EXPORT_INTERVAL": "10000",
+    "OTEL_LOGS_EXPORT_INTERVAL": "5000",
+    "OTEL_SERVICE_NAME": service_name,
+    "OTEL_RESOURCE_ATTRIBUTES": resource_attrs,
+})
+for hook_list in (data.get("hooks") or {}).values():
+    for grp in hook_list:
+        for hk in grp.get("hooks", []):
+            if hk.get("type") == "command" and "command" in hk:
+                hk["command"] = re.sub(r"http://localhost:\d+/notify",
+                                       f"http://localhost:{otel_port}/notify",
+                                       hk["command"])
+with open(path, "w") as f:
+    json.dump(data, f, indent=4)
+PY
+
+cyan "[INFO] Health check: ${OTEL_ENDPOINT}/v1/metrics"
+if ! curl -fsS --max-time 3 -X POST -H 'Content-Type: application/json' \
+	-d '{"resourceMetrics":[]}' "${OTEL_ENDPOINT}/v1/metrics" >/dev/null 2>&1; then
+	red "[ERROR] Health check failed. Server unreachable at ${OTEL_ENDPOINT}."
+	red "        Check: server IP, firewall (port ${OTEL_PORT}), and docker-compose status."
+	restore_and_exit
+fi
+
+green "✔ Joined ${OTEL_ENDPOINT} as ${SERVICE_NAME}"
+green "  Dashboard: ${GRAFANA_URL}  (admin / admin)"
+green "  Next: restart any running Claude Code sessions."
+echo "__JOIN_OK__"

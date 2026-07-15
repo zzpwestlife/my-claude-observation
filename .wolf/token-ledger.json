@@ -1,0 +1,718 @@
+{
+  "version": 1,
+  "created_at": "2026-05-20T06:23:45.475Z",
+  "lifetime": {
+    "total_tokens_estimated": 53569,
+    "total_reads": 25,
+    "total_writes": 59,
+    "total_sessions": 41,
+    "anatomy_hits": 18,
+    "anatomy_misses": 7,
+    "repeated_reads_blocked": 31,
+    "estimated_savings_vs_bare_cli": 108806
+  },
+  "sessions": [
+    {
+      "id": "session-2026-05-22-1425",
+      "started": "2026-05-22T06:25:17.069Z",
+      "ended": "2026-05-22T06:31:09.828Z",
+      "reads": [
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/design-first",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/constitution/constitution.md",
+          "tokens_estimated": 721,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/design-first/SKILL.md",
+          "tokens_estimated": 1675,
+          "action": "create"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/design-first/test-prompts.json",
+          "tokens_estimated": 612,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 721,
+        "output_tokens_estimated": 2287,
+        "reads_count": 2,
+        "writes_count": 2,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 1
+      }
+    },
+    {
+      "id": "session-2026-05-22-1425",
+      "started": "2026-05-22T06:25:17.069Z",
+      "ended": "2026-05-22T06:33:57.228Z",
+      "reads": [
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/design-first",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/constitution/constitution.md",
+          "tokens_estimated": 721,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/design-first/SKILL.md",
+          "tokens_estimated": 1675,
+          "action": "create"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/design-first/test-prompts.json",
+          "tokens_estimated": 612,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 721,
+        "output_tokens_estimated": 2287,
+        "reads_count": 2,
+        "writes_count": 2,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 1
+      }
+    },
+    {
+      "id": "session-2026-05-22-1425",
+      "started": "2026-05-22T06:25:17.069Z",
+      "ended": "2026-05-22T06:35:45.108Z",
+      "reads": [
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/design-first",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/constitution/constitution.md",
+          "tokens_estimated": 721,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/design-first/SKILL.md",
+          "tokens_estimated": 1675,
+          "action": "create"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/design-first/test-prompts.json",
+          "tokens_estimated": 612,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 721,
+        "output_tokens_estimated": 2287,
+        "reads_count": 2,
+        "writes_count": 2,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 1
+      }
+    },
+    {
+      "id": "session-2026-05-22-1425",
+      "started": "2026-05-22T06:25:17.069Z",
+      "ended": "2026-05-22T06:47:20.918Z",
+      "reads": [
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/design-first",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/constitution/constitution.md",
+          "tokens_estimated": 721,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/design-first/SKILL.md",
+          "tokens_estimated": 1675,
+          "action": "create"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/design-first/test-prompts.json",
+          "tokens_estimated": 612,
+          "action": "create"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 3010,
+          "action": "create"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/test-prompts.json",
+          "tokens_estimated": 790,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 721,
+        "output_tokens_estimated": 6087,
+        "reads_count": 2,
+        "writes_count": 4,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 1
+      }
+    },
+    {
+      "id": "session-2026-05-22-1425",
+      "started": "2026-05-22T06:25:17.069Z",
+      "ended": "2026-05-22T06:56:28.645Z",
+      "reads": [
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/design-first",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/constitution/constitution.md",
+          "tokens_estimated": 721,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/design-first/SKILL.md",
+          "tokens_estimated": 1675,
+          "action": "create"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/design-first/test-prompts.json",
+          "tokens_estimated": 612,
+          "action": "create"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 3010,
+          "action": "create"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/test-prompts.json",
+          "tokens_estimated": 790,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 721,
+        "output_tokens_estimated": 6087,
+        "reads_count": 2,
+        "writes_count": 4,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 1
+      }
+    },
+    {
+      "id": "session-2026-05-22-1457",
+      "started": "2026-05-22T06:57:49.077Z",
+      "ended": "2026-05-22T07:27:10.462Z",
+      "reads": [
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/test-prompts.json",
+          "tokens_estimated": 450,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 2915,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 200,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 58,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 210,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 26,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 216,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 155,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 156,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 75,
+          "action": "edit"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 3365,
+        "output_tokens_estimated": 1096,
+        "reads_count": 2,
+        "writes_count": 8,
+        "repeated_reads_blocked": 6,
+        "anatomy_lookups": 2
+      }
+    },
+    {
+      "id": "session-2026-05-22-1457",
+      "started": "2026-05-22T06:57:49.077Z",
+      "ended": "2026-05-22T07:32:39.401Z",
+      "reads": [
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/test-prompts.json",
+          "tokens_estimated": 450,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 3466,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 200,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 58,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 210,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 26,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 216,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 155,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 156,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 75,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 201,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 80,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 266,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 199,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 120,
+          "action": "edit"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 3916,
+        "output_tokens_estimated": 1962,
+        "reads_count": 2,
+        "writes_count": 13,
+        "repeated_reads_blocked": 12,
+        "anatomy_lookups": 2
+      }
+    },
+    {
+      "id": "session-2026-05-22-1457",
+      "started": "2026-05-22T06:57:49.077Z",
+      "ended": "2026-05-22T07:36:08.722Z",
+      "reads": [
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/test-prompts.json",
+          "tokens_estimated": 450,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 3548,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/assets/docker-compose.yml",
+          "tokens_estimated": 613,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 200,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 58,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 210,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 26,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 216,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 155,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 156,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 75,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 201,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 80,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 266,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 199,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 120,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 2751,
+          "action": "create"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/assets/docker-compose.yml",
+          "tokens_estimated": 451,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 4611,
+        "output_tokens_estimated": 5164,
+        "reads_count": 3,
+        "writes_count": 15,
+        "repeated_reads_blocked": 13,
+        "anatomy_lookups": 3
+      }
+    },
+    {
+      "id": "session-2026-05-22-1604",
+      "started": "2026-05-22T08:04:03.646Z",
+      "ended": "2026-05-22T08:06:38.678Z",
+      "reads": [
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 3067,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 9,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 15,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 7,
+          "action": "edit"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 3067,
+        "output_tokens_estimated": 31,
+        "reads_count": 1,
+        "writes_count": 3,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 1
+      }
+    },
+    {
+      "id": "session-2026-05-22-1604",
+      "started": "2026-05-22T08:04:03.646Z",
+      "ended": "2026-05-22T08:06:51.755Z",
+      "reads": [
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 3067,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 9,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 15,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/.claude/skills/my-claude-observation/SKILL.md",
+          "tokens_estimated": 7,
+          "action": "edit"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 3067,
+        "output_tokens_estimated": 31,
+        "reads_count": 1,
+        "writes_count": 3,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 1
+      }
+    },
+    {
+      "id": "session-2026-07-03-1517",
+      "started": "2026-07-03T07:17:28.003Z",
+      "ended": "2026-07-03T07:18:02.661Z",
+      "reads": [
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/langfuse 本地部署配置.md",
+          "tokens_estimated": 1288,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/docker-compose.yml",
+          "tokens_estimated": 613,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [],
+      "totals": {
+        "input_tokens_estimated": 1901,
+        "output_tokens_estimated": 0,
+        "reads_count": 2,
+        "writes_count": 0,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 2
+      }
+    },
+    {
+      "id": "session-2026-07-03-1517",
+      "started": "2026-07-03T07:17:28.003Z",
+      "ended": "2026-07-03T07:19:22.185Z",
+      "reads": [
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/langfuse 本地部署配置.md",
+          "tokens_estimated": 1288,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "/Users/admin/openSource/my-claude-observation/docker-compose.yml",
+          "tokens_estimated": 613,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [],
+      "totals": {
+        "input_tokens_estimated": 1901,
+        "output_tokens_estimated": 0,
+        "reads_count": 2,
+        "writes_count": 0,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 2
+      }
+    },
+    {
+      "id": "session-2026-07-03-1536",
+      "started": "2026-07-03T07:36:24.023Z",
+      "ended": "2026-07-03T07:43:42.305Z",
+      "reads": [
+        {
+          "file": "/Users/admin/.zshrc",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "/Users/admin/.zshrc",
+          "tokens_estimated": 64,
+          "action": "edit"
+        },
+        {
+          "file": "/Users/admin/.zshrc",
+          "tokens_estimated": 64,
+          "action": "edit"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 0,
+        "output_tokens_estimated": 128,
+        "reads_count": 1,
+        "writes_count": 2,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 0
+      }
+    },
+    {
+      "id": "session-2026-07-03-1551",
+      "started": "2026-07-03T07:51:28.854Z",
+      "ended": "2026-07-03T07:56:38.573Z",
+      "reads": [
+        {
+          "file": "/Users/admin/.claude/skills/claude-code-observation/SKILL.md",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [],
+      "totals": {
+        "input_tokens_estimated": 0,
+        "output_tokens_estimated": 0,
+        "reads_count": 1,
+        "writes_count": 0,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 0
+      }
+    },
+    {
+      "id": "session-2026-07-10-0916",
+      "started": "2026-07-10T01:16:53.992Z",
+      "ended": "2026-07-10T01:31:05.993Z",
+      "reads": [],
+      "writes": [
+        {
+          "file": "/Users/admin/.claude/plans/grafana-input-breezy-ladybug.md",
+          "tokens_estimated": 689,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 0,
+        "output_tokens_estimated": 689,
+        "reads_count": 0,
+        "writes_count": 1,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 0
+      }
+    }
+  ],
+  "daemon_usage": [],
+  "waste_flags": [],
+  "optimization_report": {
+    "last_generated": null,
+    "patterns": []
+  }
+}
